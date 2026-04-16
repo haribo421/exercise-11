@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>exercise-11</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="exercise11_files/libs/clipboard/clipboard.min.js"></script>
+<script src="exercise11_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="exercise11_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="exercise11_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="exercise11_files/libs/quarto-html/popper.min.js"></script>
+<script src="exercise11_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="exercise11_files/libs/quarto-html/anchor.min.js"></script>
+<link href="exercise11_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="exercise11_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="exercise11_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="exercise11_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="exercise11_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">exercise-11</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="preliminaries" class="level2">
+<h2 class="anchored" data-anchor-id="preliminaries">Preliminaries</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"naniar"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+The downloaded binary packages are in
+    /var/folders/jz/tlrjrxp56yg5b3rj6m96jxz40000gn/T//RtmpJmXvSl/downloaded_packages</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"skimr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+The downloaded binary packages are in
+    /var/folders/jz/tlrjrxp56yg5b3rj6m96jxz40000gn/T//RtmpJmXvSl/downloaded_packages</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"MuMIn"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+The downloaded binary packages are in
+    /var/folders/jz/tlrjrxp56yg5b3rj6m96jxz40000gn/T//RtmpJmXvSl/downloaded_packages</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"broom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+The downloaded binary packages are in
+    /var/folders/jz/tlrjrxp56yg5b3rj6m96jxz40000gn/T//RtmpJmXvSl/downloaded_packages</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.0     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naniar)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'skimr'
+
+The following object is masked from 'package:naniar':
+
+    n_complete</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MuMIn)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Registered S3 methods overwritten by 'broom':
+  method        from 
+  nobs.fitdistr MuMIn
+  nobs.multinom MuMIn</code></pre>
+</div>
+</div>
+<p>Load the dataset</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">"https://raw.githubusercontent.com/difiore/ada-datasets/main/Mammal_lifehistories_v2.txt"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 1440 Columns: 14
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: "\t"
+chr (4): order, family, Genus, species
+dbl (9): mass(g), gestation(mo), newborn(g), weaning(mo), wean mass(g), AFR(...
+num (1): refs
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,440
+Columns: 14
+$ order           &lt;chr&gt; "Artiodactyla", "Artiodactyla", "Artiodactyla", "Artio…
+$ family          &lt;chr&gt; "Antilocapridae", "Bovidae", "Bovidae", "Bovidae", "Bo…
+$ Genus           &lt;chr&gt; "Antilocapra", "Addax", "Aepyceros", "Alcelaphus", "Am…
+$ species         &lt;chr&gt; "americana", "nasomaculatus", "melampus", "buselaphus"…
+$ `mass(g)`       &lt;dbl&gt; 45375.0, 182375.0, 41480.0, 150000.0, 28500.0, 55500.0…
+$ `gestation(mo)` &lt;dbl&gt; 8.13, 9.39, 6.35, 7.90, 6.80, 5.08, 5.72, 5.50, 8.93, …
+$ `newborn(g)`    &lt;dbl&gt; 3246.36, 5480.00, 5093.00, 10166.67, -999.00, 3810.00,…
+$ `weaning(mo)`   &lt;dbl&gt; 3.00, 6.50, 5.63, 6.50, -999.00, 4.00, 4.04, 2.13, 10.…
+$ `wean mass(g)`  &lt;dbl&gt; 8900, -999, 15900, -999, -999, -999, -999, -999, 15750…
+$ `AFR(mo)`       &lt;dbl&gt; 13.53, 27.27, 16.66, 23.02, -999.00, 14.89, 10.23, 20.…
+$ `max. life(mo)` &lt;dbl&gt; 142, 308, 213, 240, -999, 251, 228, 255, 300, 324, 300…
+$ `litter size`   &lt;dbl&gt; 1.85, 1.00, 1.00, 1.00, 1.00, 1.37, 1.00, 1.00, 1.00, …
+$ `litters/year`  &lt;dbl&gt; 1.00, 0.99, 0.95, -999.00, -999.00, 2.00, -999.00, 1.8…
+$ refs            &lt;dbl&gt; 1269232627, 12172326, 12892329, 121723, 12, 1291117232…</code></pre>
+</div>
+</div>
+<section id="step-1-replace-all-values-of--999-to-na" class="level4">
+<h4 class="anchored" data-anchor-id="step-1-replace-all-values-of--999-to-na">Step 1: Replace all values of -999 to NA</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">replace_with_na_all</span>(<span class="at">condition =</span> <span class="sc">~</span> .x <span class="sc">==</span> <span class="sc">-</span><span class="dv">999</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">skim</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data summary</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of rows</td>
+<td style="text-align: left;">1440</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of columns</td>
+<td style="text-align: left;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">_______________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column type frequency:</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">character</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">________________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Group variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: character</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 19%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">min</th>
+<th style="text-align: right;">max</th>
+<th style="text-align: right;">empty</th>
+<th style="text-align: right;">n_unique</th>
+<th style="text-align: right;">whitespace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">order</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">family</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Genus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">618</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">species</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1191</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: numeric</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">p0</th>
+<th style="text-align: right;">p25</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p75</th>
+<th style="text-align: right;">p100</th>
+<th style="text-align: left;">hist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mass(g)</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">4.077014e+05</td>
+<td style="text-align: right;">5.210475e+06</td>
+<td style="text-align: right;">2.10</td>
+<td style="text-align: right;">61.15</td>
+<td style="text-align: right;">606.00</td>
+<td style="text-align: right;">8554.00</td>
+<td style="text-align: right;">1.490000e+08</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gestation(mo)</td>
+<td style="text-align: right;">418</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">3.860000e+00</td>
+<td style="text-align: right;">3.620000e+00</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">6.00</td>
+<td style="text-align: right;">2.146000e+01</td>
+<td style="text-align: left;">▇▃▁▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">newborn(g)</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">1.212655e+04</td>
+<td style="text-align: right;">1.184082e+05</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">4.40</td>
+<td style="text-align: right;">43.70</td>
+<td style="text-align: right;">542.50</td>
+<td style="text-align: right;">2.250000e+06</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">weaning(mo)</td>
+<td style="text-align: right;">619</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">3.970000e+00</td>
+<td style="text-align: right;">5.380000e+00</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">4.84</td>
+<td style="text-align: right;">4.800000e+01</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">wean mass(g)</td>
+<td style="text-align: right;">1039</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">6.022050e+04</td>
+<td style="text-align: right;">9.538572e+05</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">20.15</td>
+<td style="text-align: right;">102.60</td>
+<td style="text-align: right;">2000.00</td>
+<td style="text-align: right;">1.907500e+07</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AFR(mo)</td>
+<td style="text-align: right;">607</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">2.244000e+01</td>
+<td style="text-align: right;">2.645000e+01</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">4.50</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">28.24</td>
+<td style="text-align: right;">2.100000e+02</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">max. life(mo)</td>
+<td style="text-align: right;">841</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">2.240300e+02</td>
+<td style="text-align: right;">1.897400e+02</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">84.00</td>
+<td style="text-align: right;">192.00</td>
+<td style="text-align: right;">288.00</td>
+<td style="text-align: right;">1.368000e+03</td>
+<td style="text-align: left;">▇▂▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">litter size</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">2.800000e+00</td>
+<td style="text-align: right;">1.770000e+00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">1.418000e+01</td>
+<td style="text-align: left;">▇▃▁▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">litters/year</td>
+<td style="text-align: right;">689</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">1.640000e+00</td>
+<td style="text-align: right;">1.170000e+00</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">7.500000e+00</td>
+<td style="text-align: left;">▇▃▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">refs</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.054762e+12</td>
+<td style="text-align: right;">3.619709e+13</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">116.00</td>
+<td style="text-align: right;">1229.00</td>
+<td style="text-align: right;">1242249.75</td>
+<td style="text-align: right;">1.368101e+15</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="step-2" class="level4">
+<h4 class="anchored" data-anchor-id="step-2"><strong>Step 2</strong></h4>
+<ul>
+<li><p>Drop the variables <strong>litter size</strong> and <strong>refs</strong>.</p></li>
+<li><p>Rename the variable <strong>max. life(mo)</strong> to <strong>maxlife(mo)</strong>.</p></li>
+<li><p>Rename the variable <strong>wean mass(g)</strong> to <strong>weanmass(g)</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="st">`</span><span class="at">litter size</span><span class="st">`</span>, <span class="sc">-</span>refs) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">maxlife(mo)</span><span class="st">`</span> <span class="ot">=</span> <span class="st">`</span><span class="at">max. life(mo)</span><span class="st">`</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">weanmass(g)</span><span class="st">`</span> <span class="ot">=</span> <span class="st">`</span><span class="at">wean mass(g)</span><span class="st">`</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ul>
+</section>
+<section id="step-3" class="level4">
+<h4 class="anchored" data-anchor-id="step-3"><strong>Step 3</strong></h4>
+<ul>
+<li><p>Log transform all of the other numeric variables.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), log))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,440
+Columns: 12
+$ order           &lt;chr&gt; "Artiodactyla", "Artiodactyla", "Artiodactyla", "Artio…
+$ family          &lt;chr&gt; "Antilocapridae", "Bovidae", "Bovidae", "Bovidae", "Bo…
+$ Genus           &lt;chr&gt; "Antilocapra", "Addax", "Aepyceros", "Alcelaphus", "Am…
+$ species         &lt;chr&gt; "americana", "nasomaculatus", "melampus", "buselaphus"…
+$ `mass(g)`       &lt;dbl&gt; 10.722717, 12.113820, 10.632967, 11.918391, 10.257659,…
+$ `gestation(mo)` &lt;dbl&gt; 2.095561, 2.239645, 1.848455, 2.066863, 1.916923, 1.62…
+$ `newborn(g)`    &lt;dbl&gt; 8.085290, 8.608860, 8.535622, 9.226870, NA, 8.245384, …
+$ `weaning(mo)`   &lt;dbl&gt; 1.098612, 1.871802, 1.728109, 1.871802, NA, 1.386294, …
+$ `weanmass(g)`   &lt;dbl&gt; 9.093807, NA, 9.674074, NA, NA, NA, NA, NA, 11.967181,…
+$ `AFR(mo)`       &lt;dbl&gt; 2.604909, 3.305787, 2.813011, 3.136363, NA, 2.700690, …
+$ `maxlife(mo)`   &lt;dbl&gt; 4.955827, 5.730100, 5.361292, 5.480639, NA, 5.525453, …
+$ `litters/year`  &lt;dbl&gt; 0.00000000, -0.01005034, -0.05129329, NA, NA, 0.693147…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">skim</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data summary</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of rows</td>
+<td style="text-align: left;">1440</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of columns</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">_______________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column type frequency:</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">character</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">________________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Group variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: character</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 19%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">min</th>
+<th style="text-align: right;">max</th>
+<th style="text-align: right;">empty</th>
+<th style="text-align: right;">n_unique</th>
+<th style="text-align: right;">whitespace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">order</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">family</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Genus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">618</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">species</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1191</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: numeric</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 12%">
+<col style="width: 17%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">p0</th>
+<th style="text-align: right;">p25</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p75</th>
+<th style="text-align: right;">p100</th>
+<th style="text-align: left;">hist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mass(g)</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">6.87</td>
+<td style="text-align: right;">3.24</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">4.11</td>
+<td style="text-align: right;">6.41</td>
+<td style="text-align: right;">9.05</td>
+<td style="text-align: right;">18.82</td>
+<td style="text-align: left;">▆▇▆▂▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gestation(mo)</td>
+<td style="text-align: right;">418</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">-0.71</td>
+<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">1.79</td>
+<td style="text-align: right;">3.07</td>
+<td style="text-align: left;">▇▆▃▇▂</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">newborn(g)</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">4.27</td>
+<td style="text-align: right;">3.17</td>
+<td style="text-align: right;">-1.56</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">3.78</td>
+<td style="text-align: right;">6.30</td>
+<td style="text-align: right;">14.63</td>
+<td style="text-align: left;">▇▇▆▃▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">weaning(mo)</td>
+<td style="text-align: right;">619</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">-1.20</td>
+<td style="text-align: right;">-0.08</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">1.58</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: left;">▃▇▅▃▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">weanmass(g)</td>
+<td style="text-align: right;">1039</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">4.63</td>
+<td style="text-align: right;">7.60</td>
+<td style="text-align: right;">16.76</td>
+<td style="text-align: left;">▇▅▅▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AFR(mo)</td>
+<td style="text-align: right;">607</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">2.47</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">-0.36</td>
+<td style="text-align: right;">1.50</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">3.34</td>
+<td style="text-align: right;">5.35</td>
+<td style="text-align: left;">▂▅▇▇▂</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">maxlife(mo)</td>
+<td style="text-align: right;">841</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">5.06</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">4.43</td>
+<td style="text-align: right;">5.26</td>
+<td style="text-align: right;">5.66</td>
+<td style="text-align: right;">7.22</td>
+<td style="text-align: left;">▁▃▆▇▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">litters/year</td>
+<td style="text-align: right;">689</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">-1.97</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: left;">▁▂▇▅▂</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></li>
+</ul>
+</section>
+<section id="step-4" class="level4">
+<h4 class="anchored" data-anchor-id="step-4"><strong>Step 4</strong></h4>
+<ul>
+<li><p>Regress the (now log transformed) <em>age</em> [<strong>gestation(mo)</strong>, <strong>weaning(mo)</strong>, <strong>AFR(mo)</strong> (i.e., age at first reproduction), and <strong>maxlife(mo)</strong> (i.e., maximum lifespan)] and <em>mass</em> [<strong>newborn(g)</strong> and <strong>weanmass(g)</strong>] variables on (now log transformed) overall body <strong>mass(g)</strong> and add the residuals to the dataframe as new variables [<strong>relGest</strong>, <strong>relWean</strong>, <strong>relAFR</strong>, <strong>relLife</strong>, <strong>relNewbornMass</strong>, and <strong>relWeaningMass</strong>].</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>m_gest <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">gestation(mo)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>, <span class="at">data =</span> d, <span class="at">na.action =</span> na.exclude)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>m_wean <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">weaning(mo)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>, <span class="at">data =</span> d, <span class="at">na.action =</span> na.exclude)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>m_afr  <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">AFR(mo)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>, <span class="at">data =</span> d, <span class="at">na.action =</span> na.exclude)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>m_life <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">maxlife(mo)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>, <span class="at">data =</span> d, <span class="at">na.action =</span> na.exclude)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>m_newborn <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">newborn(g)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>, <span class="at">data =</span> d, <span class="at">na.action =</span> na.exclude)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>m_weanmass <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">weanmass(g)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>, <span class="at">data =</span> d, <span class="at">na.action =</span> na.exclude)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">relGest =</span> <span class="fu">resid</span>(m_gest),</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">relWean =</span> <span class="fu">resid</span>(m_wean),</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">relAFR =</span> <span class="fu">resid</span>(m_afr),</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">relLife =</span> <span class="fu">resid</span>(m_life),</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">relNewbornMass =</span> <span class="fu">resid</span>(m_newborn),</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">relWeaningMass =</span> <span class="fu">resid</span>(m_weanmass)</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ul>
+</section>
+<section id="step-5" class="level4">
+<h4 class="anchored" data-anchor-id="step-5"><strong>Step 5</strong></h4>
+<ul>
+<li><p>Plot residuals of max lifespan (<strong>relLife</strong>) in relation to <strong>Order</strong>. Which mammalian orders have the highest residual lifespan?</p></li>
+<li><p>Plot residuals of newborn mass (<strong>relNewbornMass</strong>) in relation to <strong>Order</strong>. Which mammalian orders have the have highest residual newborn mass?</p></li>
+<li><p>Plot residuals of weaning mass (<strong>relWeaningMass</strong>) in relation to <strong>Order</strong>. Which mammalian orders have the have highest residual weaning mass?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#life span</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(<span class="at">x =</span> order, <span class="at">y =</span> relLife)) <span class="sc">+</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Order"</span>, <span class="at">y =</span> <span class="st">"Residual max lifespan"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 848 rows containing non-finite outside the scale range
+(`stat_boxplot()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise11_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#newborn mass</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(<span class="at">x =</span> order, <span class="at">y =</span> relNewbornMass)) <span class="sc">+</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Order"</span>, <span class="at">y =</span> <span class="st">"Residual newborn mass"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 624 rows containing non-finite outside the scale range
+(`stat_boxplot()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise11_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#weaning mass</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(<span class="at">x =</span> order, <span class="at">y =</span> relWeaningMass)) <span class="sc">+</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Order"</span>, <span class="at">y =</span> <span class="st">"Residual weaning mass"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 1044 rows containing non-finite outside the scale range
+(`stat_boxplot()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise11_files/figure-html/unnamed-chunk-7-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#identify the orders with the highest average residuals, summarize them directly</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>life_by_order <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(order) <span class="sc">%&gt;%</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_relLife =</span> <span class="fu">mean</span>(relLife, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_relLife))</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>newborn_by_order <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(order) <span class="sc">%&gt;%</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_relNewbornMass =</span> <span class="fu">mean</span>(relNewbornMass, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_relNewbornMass))</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>weaning_by_order <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(order) <span class="sc">%&gt;%</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_relWeaningMass =</span> <span class="fu">mean</span>(relWeaningMass, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_relWeaningMass))</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>life_by_order</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 17 × 2
+   order          mean_relLife
+   &lt;chr&gt;                 &lt;dbl&gt;
+ 1 Primates             0.721 
+ 2 Pholidota            0.394 
+ 3 Xenarthra            0.266 
+ 4 Proboscidea          0.237 
+ 5 Carnivora            0.121 
+ 6 Scandentia           0.118 
+ 7 Tubulidentata       -0.0212
+ 8 Cetacea             -0.0575
+ 9 Sirenia             -0.105 
+10 Hyracoidea          -0.110 
+11 Macroscelidea       -0.119 
+12 Perissodactyla      -0.151 
+13 Rodentia            -0.164 
+14 Lagomorpha          -0.192 
+15 Artiodactyla        -0.251 
+16 Insectivora         -0.427 
+17 Dermoptera         NaN     </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>newborn_by_order</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 17 × 2
+   order          mean_relNewbornMass
+   &lt;chr&gt;                        &lt;dbl&gt;
+ 1 Macroscelidea               1.05  
+ 2 Cetacea                     0.718 
+ 3 Hyracoidea                  0.457 
+ 4 Artiodactyla                0.375 
+ 5 Scandentia                  0.363 
+ 6 Primates                    0.314 
+ 7 Sirenia                     0.242 
+ 8 Perissodactyla              0.153 
+ 9 Pholidota                  -0.0398
+10 Insectivora                -0.0480
+11 Rodentia                   -0.0586
+12 Proboscidea                -0.132 
+13 Xenarthra                  -0.252 
+14 Lagomorpha                 -0.294 
+15 Tubulidentata              -0.366 
+16 Carnivora                  -0.562 
+17 Dermoptera                NaN     </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>weaning_by_order</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 17 × 2
+   order          mean_relWeaningMass
+   &lt;chr&gt;                        &lt;dbl&gt;
+ 1 Perissodactyla              0.999 
+ 2 Cetacea                     0.511 
+ 3 Insectivora                 0.443 
+ 4 Artiodactyla                0.429 
+ 5 Scandentia                  0.258 
+ 6 Macroscelidea               0.179 
+ 7 Primates                    0.153 
+ 8 Proboscidea                -0.0180
+ 9 Carnivora                  -0.0922
+10 Rodentia                   -0.116 
+11 Lagomorpha                 -0.187 
+12 Pholidota                  -0.303 
+13 Sirenia                    -0.349 
+14 Hyracoidea                 -0.694 
+15 Tubulidentata              -0.791 
+16 Xenarthra                  -1.10  
+17 Dermoptera                NaN     </code></pre>
+</div>
+</div></li>
+</ul>
+<p>Answer:</p>
+<p>Lifespan: Primates</p>
+<p>Newborn mass: Macroscelidea</p>
+<p>Weaning mass: Perissodactyla</p>
+</section>
+<section id="step-6" class="level4">
+<h4 class="anchored" data-anchor-id="step-6"><strong>Step 6</strong></h4>
+<ul>
+<li>Run models and a model selection process to evaluate what (now log transformed) variables best predict each of the two response variables, <strong>maxlife(mo)</strong> and <strong>AFR(mo)</strong>, from the set of the following predictors: <strong>gestation(mo)</strong>, <strong>newborn(g)</strong>, <strong>weaning(mo)</strong>, <strong>weanmass(g)</strong>, <strong>litters/year</strong>, and overall body <strong>mass(g)</strong>.</li>
+</ul>
+<!-- -->
+<ul>
+<li><p>For each of the two response variables, indicate what is the best model overall based on AICc and how many models have a delta AICc of 4 or less?</p></li>
+<li><p>What variables, if any, appear in all of this set of “top” models?</p></li>
+<li><p>Calculate and plot the model-averaged coefficients and their CIs across this set of top models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#best models for maxlife(mo)</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co">#First, drop rows with missing values in the response or any predictors.</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>d_life <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(<span class="st">`</span><span class="at">maxlife(mo)</span><span class="st">`</span>, <span class="st">`</span><span class="at">gestation(mo)</span><span class="st">`</span>, <span class="st">`</span><span class="at">newborn(g)</span><span class="st">`</span>, <span class="st">`</span><span class="at">weaning(mo)</span><span class="st">`</span>,</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>          <span class="st">`</span><span class="at">weanmass(g)</span><span class="st">`</span>, <span class="st">`</span><span class="at">litters/year</span><span class="st">`</span>, <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>)</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Fit the global model and rank all subsets by AICc:</span></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">na.action =</span> <span class="st">"na.fail"</span>)</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>global_life <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">maxlife(mo)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">gestation(mo)</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">newborn(g)</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">weaning(mo)</span><span class="st">`</span> <span class="sc">+</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">weanmass(g)</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">litters/year</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>,</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> d_life</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>life_set <span class="ot">&lt;-</span> <span class="fu">dredge</span>(global_life, <span class="at">rank =</span> <span class="st">"AICc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Fixed term is "(Intercept)"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>life_set</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Global model call: lm(formula = `maxlife(mo)` ~ `gestation(mo)` + `newborn(g)` + 
+    `weaning(mo)` + `weanmass(g)` + `litters/year` + `mass(g)`, 
+    data = d_life)
+---
+Model selection table 
+   (Int) `gst(mo)` `ltt/yer` `mss(g)` `nwb(g)` `wnn(mo)`  `wnm(g)` df   logLik
+24 3.999    0.2941   -0.2474  0.08592            0.14220            6 -126.072
+32 3.865    0.3765   -0.2284  0.13260 -0.06478   0.12760            7 -125.280
+56 3.989    0.3077   -0.2470  0.10960            0.14230 -0.028680  7 -125.960
+64 3.862    0.3767   -0.2276  0.12830 -0.06792   0.12690  0.008042  8 -125.273
+52 4.111    0.2894   -0.2669                     0.13460  0.087700  6 -128.045
+16 3.927    0.4902   -0.3202  0.14350 -0.09175                      6 -128.141
+8  4.137    0.3870   -0.3641  0.07594                               5 -129.758
+60 4.065    0.3181   -0.2600          -0.02962   0.12740  0.112400  7 -127.906
+48 3.914    0.4887   -0.3158  0.12880 -0.10170            0.026830  7 -128.064
+30 3.559    0.4042            0.17090 -0.09377   0.20300            6 -129.459
+40 4.127    0.4003   -0.3637  0.09908                    -0.028080  6 -129.655
+22 3.721    0.2838            0.10550            0.23440            5 -131.109
+36 4.231    0.3792   -0.3762                              0.077690  5 -131.313
+28 4.327    0.2636   -0.3073           0.08159   0.14610            6 -130.261
+62 3.551    0.4045            0.15700 -0.10320   0.19990  0.024890  7 -129.394
+44 4.118    0.4303   -0.3486          -0.06340            0.131700  6 -130.650
+54 3.710    0.2986            0.13120            0.23430 -0.031210  6 -130.983
+31 3.984             -0.2579  0.07422  0.06888   0.22720            6 -132.518
+12 4.443    0.3846   -0.4212           0.06429                      5 -133.867
+50 3.832    0.2754                               0.23410  0.110200  5 -133.867
+23 3.775             -0.2335  0.14000            0.24120            5 -134.036
+27 4.259             -0.3031           0.13740   0.21990            5 -134.222
+58 3.751    0.3355                    -0.06111   0.21370  0.159900  6 -133.289
+59 4.093             -0.2743           0.07789   0.21780  0.067130  6 -133.359
+55 3.818             -0.2358  0.08538            0.23150  0.059920  6 -133.511
+63 3.982             -0.2576  0.07220  0.06746   0.22690  0.003703  7 -132.516
+51 3.922             -0.2521                     0.22130  0.147700  5 -134.710
+20 4.507    0.5266   -0.3611                     0.09641            5 -135.986
+4  4.563    0.5730   -0.4340                                        4 -137.604
+21 3.520                      0.15670            0.32510            4 -138.218
+29 3.644                      0.11300  0.04703   0.32150            5 -137.520
+53 3.557                      0.10670            0.31690  0.055000  5 -137.793
+26 4.068    0.2563                     0.10140   0.26680            5 -138.133
+14 3.431    0.6648            0.22580 -0.17440                      5 -138.325
+61 3.637                      0.10030  0.03857   0.31880  0.022600  6 -137.470
+49 3.667                                         0.31150  0.166200  4 -139.618
+46 3.412    0.6535            0.18060 -0.19950            0.076250  6 -137.746
+57 3.763                               0.05076   0.31440  0.114800  5 -139.056
+25 4.005                               0.15550   0.33690            4 -141.615
+42 3.634    0.5932                    -0.15830            0.237300  5 -142.536
+11 4.424             -0.5225           0.15370                      4 -144.149
+43 4.238             -0.4881           0.08730            0.074710  5 -143.176
+15 4.212             -0.4926  0.05856  0.10010                      5 -143.181
+6  3.736    0.4928            0.10370                               4 -144.246
+35 4.049             -0.4670                              0.165300  4 -144.723
+47 4.188             -0.4844  0.03449  0.08251            0.044570  6 -142.998
+38 3.725    0.5082            0.13050                    -0.032600  5 -144.124
+39 3.991             -0.4633  0.04975                     0.114600  5 -144.347
+7  3.921             -0.4778  0.15540                               4 -146.140
+18 4.243    0.5961                               0.22970            4 -146.590
+34 3.846    0.4849                                        0.108100  4 -146.648
+10 4.121    0.5677                     0.07525                      4 -153.325
+2  4.250    0.7959                                                  3 -157.586
+33 3.469                                                  0.238300  3 -166.336
+37 3.390                      0.07475                     0.161300  4 -165.643
+41 3.515                               0.02489            0.213400  4 -166.231
+45 3.422                      0.07203  0.01588            0.148200  5 -165.601
+13 3.459                      0.15760  0.07282                      4 -167.294
+5  3.262                      0.22640                               3 -168.558
+9  3.959                               0.22870                      3 -173.344
+19 4.850             -0.5662                     0.34680            4 -175.515
+3  5.249             -0.9906                                        3 -192.751
+17 4.478                                         0.62880            3 -194.090
+1  5.038                                                            2 -279.458
+    AICc  delta weight
+24 264.6   0.00  0.335
+32 265.1   0.56  0.253
+56 266.5   1.92  0.128
+64 267.3   2.71  0.087
+52 268.5   3.95  0.047
+16 268.7   4.14  0.042
+8  269.8   5.25  0.024
+60 270.4   5.81  0.018
+48 270.7   6.13  0.016
+30 271.3   6.77  0.011
+40 271.7   7.17  0.009
+22 272.5   7.95  0.006
+36 272.9   8.36  0.005
+28 272.9   8.38  0.005
+62 273.3   8.79  0.004
+44 273.7   9.16  0.003
+54 274.4   9.82  0.002
+31 277.5  12.89  0.001
+12 278.0  13.47  0.000
+50 278.0  13.47  0.000
+23 278.4  13.81  0.000
+27 278.7  14.18  0.000
+58 279.0  14.43  0.000
+59 279.1  14.57  0.000
+55 279.4  14.88  0.000
+63 279.6  15.03  0.000
+51 279.7  15.16  0.000
+20 282.3  17.71  0.000
+4  283.4  18.84  0.000
+21 284.6  20.07  0.000
+29 285.3  20.78  0.000
+53 285.9  21.32  0.000
+26 286.6  22.00  0.000
+14 286.9  22.39  0.000
+61 287.4  22.80  0.000
+49 287.4  22.87  0.000
+46 287.9  23.35  0.000
+57 288.4  23.85  0.000
+25 291.4  26.87  0.000
+42 295.4  30.81  0.000
+11 296.5  31.94  0.000
+43 296.6  32.09  0.000
+15 296.7  32.10  0.000
+6  296.7  32.13  0.000
+35 297.6  33.08  0.000
+47 298.4  33.85  0.000
+38 298.5  33.98  0.000
+39 299.0  34.43  0.000
+7  300.5  35.92  0.000
+18 301.4  36.82  0.000
+34 301.5  36.93  0.000
+10 314.8  50.29  0.000
+2  321.3  56.73  0.000
+33 338.8  74.23  0.000
+37 339.5  74.92  0.000
+41 340.7  76.10  0.000
+45 341.5  76.94  0.000
+13 342.8  78.22  0.000
+5  343.2  78.67  0.000
+9  352.8  88.25  0.000
+19 359.2  94.67  0.000
+3  391.6 127.06  0.000
+17 394.3 129.74  0.000
+1  563.0 298.42  0.000
+Models ranked by AICc(x) </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Best model overall:</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">get.models</span>(life_set, <span class="at">subset =</span> <span class="dv">1</span>)[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = `maxlife(mo)` ~ `gestation(mo)` + `litters/year` + 
+    `mass(g)` + `weaning(mo)` + 1, data = d_life)
+
+Coefficients:
+    (Intercept)  `gestation(mo)`   `litters/year`        `mass(g)`  
+        3.99891          0.29408         -0.24745          0.08592  
+  `weaning(mo)`  
+        0.14218  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co">#How many models have delta AICc &lt;= 4:</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>top_life <span class="ot">&lt;-</span> <span class="fu">subset</span>(life_set, delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>top_life</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Global model call: lm(formula = `maxlife(mo)` ~ `gestation(mo)` + `newborn(g)` + 
+    `weaning(mo)` + `weanmass(g)` + `litters/year` + `mass(g)`, 
+    data = d_life)
+---
+Model selection table 
+   (Int) `gst(mo)` `ltt/yer` `mss(g)` `nwb(g)` `wnn(mo)`  `wnm(g)` df   logLik
+24 3.999    0.2941   -0.2474  0.08592             0.1422            6 -126.072
+32 3.865    0.3765   -0.2284  0.13260 -0.06478    0.1276            7 -125.280
+56 3.989    0.3077   -0.2470  0.10960             0.1423 -0.028680  7 -125.960
+64 3.862    0.3767   -0.2276  0.12830 -0.06792    0.1269  0.008042  8 -125.273
+52 4.111    0.2894   -0.2669                      0.1346  0.087700  6 -128.045
+    AICc delta weight
+24 264.6  0.00  0.394
+32 265.1  0.56  0.298
+56 266.5  1.92  0.151
+64 267.3  2.71  0.102
+52 268.5  3.95  0.055
+Models ranked by AICc(x) </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(top_life)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Variables appearing in all top models:</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>top_life_models <span class="ot">&lt;-</span> <span class="fu">get.models</span>(life_set, <span class="at">subset =</span> delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>life_terms <span class="ot">&lt;-</span> <span class="fu">lapply</span>(top_life_models, <span class="cf">function</span>(m) <span class="fu">names</span>(<span class="fu">coef</span>(m))[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Reduce</span>(intersect, life_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "`gestation(mo)`" "`litters/year`"  "`weaning(mo)`"  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Model-averaged coefficients and CIs:</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>avg_life <span class="ot">&lt;-</span> <span class="fu">model.avg</span>(top_life_models)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(avg_life)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+model.avg(object = top_life_models)
+
+Component model call: 
+lm(formula = `maxlife(mo)` ~ &lt;5 unique rhs&gt;, data = d_life)
+
+Component models: 
+       df  logLik   AICc delta weight
+1235    6 -126.07 264.56  0.00   0.39
+12345   7 -125.28 265.12  0.56   0.30
+12356   7 -125.96 266.48  1.92   0.15
+123456  8 -125.27 267.27  2.71   0.10
+1256    6 -128.05 268.51  3.95   0.05
+
+Term codes: 
+`gestation(mo)`  `litters/year`       `mass(g)`    `newborn(g)`   `weaning(mo)` 
+              1               2               3               4               5 
+  `weanmass(g)` 
+              6 
+
+Model-averaged coefficients:  
+(full average) 
+                 Estimate Std. Error Adjusted SE z value Pr(&gt;|z|)    
+(Intercept)      3.949706   0.166665    0.167466  23.585  &lt; 2e-16 ***
+`gestation(mo)`  0.328869   0.093972    0.094438   3.482 0.000497 ***
+`litters/year`  -0.240736   0.079388    0.079854   3.015 0.002572 ** 
+`mass(g)`        0.103022   0.049693    0.049867   2.066 0.038835 *  
+`weaning(mo)`    0.135875   0.053586    0.053901   2.521 0.011708 *  
+`newborn(g)`    -0.026237   0.046859    0.047008   0.558 0.576748    
+`weanmass(g)`    0.001288   0.040439    0.040600   0.032 0.974699    
+
+(conditional average) 
+                 Estimate Std. Error Adjusted SE z value Pr(&gt;|z|)    
+(Intercept)      3.949706   0.166665    0.167466  23.585  &lt; 2e-16 ***
+`gestation(mo)`  0.328869   0.093972    0.094438   3.482 0.000497 ***
+`litters/year`  -0.240736   0.079388    0.079854   3.015 0.002572 ** 
+`mass(g)`        0.108990   0.044295    0.044501   2.449 0.014320 *  
+`weaning(mo)`    0.135875   0.053586    0.053901   2.521 0.011708 *  
+`newborn(g)`    -0.065577   0.053928    0.054252   1.209 0.226761    
+`weanmass(g)`    0.004185   0.072820    0.073111   0.057 0.954353    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(avg_life)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                      2.5 %      97.5 %
+(Intercept)      3.62147891  4.27793347
+`gestation(mo)`  0.14377472  0.51396308
+`litters/year`  -0.39724571 -0.08422565
+`mass(g)`        0.02176916  0.19621043
+`weaning(mo)`    0.03023157  0.24151902
+`newborn(g)`    -0.17190901  0.04075518
+`weanmass(g)`   -0.13911025  0.14748030</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co">#plot it</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>life_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(avg_life)<span class="sc">$</span>coefmat.full <span class="sc">%&gt;%</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"term"</span>)</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>life_ci <span class="ot">&lt;-</span> <span class="fu">confint</span>(avg_life) <span class="sc">%&gt;%</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"term"</span>)</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>life_plot_df <span class="ot">&lt;-</span> life_coef <span class="sc">%&gt;%</span></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(life_ci, <span class="at">by =</span> <span class="st">"term"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> Estimate,</span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>,</span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span></span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(life_plot_df, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(term, estimate), <span class="at">y =</span> estimate)) <span class="sc">+</span></span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper), <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Predictor"</span>, <span class="at">y =</span> <span class="st">"Model-averaged coefficient"</span>,</span>
+<span id="cb53-24"><a href="#cb53-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Model-averaged coefficients for maxlife(mo)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise11_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Best model for AFR(mo)</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>d_afr <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(<span class="st">`</span><span class="at">AFR(mo)</span><span class="st">`</span>, <span class="st">`</span><span class="at">gestation(mo)</span><span class="st">`</span>, <span class="st">`</span><span class="at">newborn(g)</span><span class="st">`</span>, <span class="st">`</span><span class="at">weaning(mo)</span><span class="st">`</span>,</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">`</span><span class="at">weanmass(g)</span><span class="st">`</span>, <span class="st">`</span><span class="at">litters/year</span><span class="st">`</span>, <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>)</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>global_afr <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">AFR(mo)</span><span class="st">`</span> <span class="sc">~</span> <span class="st">`</span><span class="at">gestation(mo)</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">newborn(g)</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">weaning(mo)</span><span class="st">`</span> <span class="sc">+</span></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">weanmass(g)</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">litters/year</span><span class="st">`</span> <span class="sc">+</span> <span class="st">`</span><span class="at">mass(g)</span><span class="st">`</span>,</span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> d_afr</span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a>afr_set <span class="ot">&lt;-</span> <span class="fu">dredge</span>(global_afr, <span class="at">rank =</span> <span class="st">"AICc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Fixed term is "(Intercept)"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>afr_set</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Global model call: lm(formula = `AFR(mo)` ~ `gestation(mo)` + `newborn(g)` + `weaning(mo)` + 
+    `weanmass(g)` + `litters/year` + `mass(g)`, data = d_afr)
+---
+Model selection table 
+    (Int) `gst(mo)` `ltt/yer`  `mss(g)`  `nwb(g)` `wnn(mo)`  `wnm(g)` df
+24 1.8660    0.3515   -0.7312  0.057570              0.1444            6
+52 1.9180    0.3344   -0.7403                        0.1409  0.063890  6
+32 1.7980    0.3940   -0.7206  0.081790 -0.033720    0.1372            7
+56 1.8770    0.3395   -0.7330  0.035720              0.1439  0.026270  7
+60 1.8630    0.3716   -0.7320           -0.037790    0.1315  0.094830  7
+28 2.0750    0.3214   -0.7666            0.058150    0.1488            6
+64 1.7770    0.3965   -0.7174  0.052260 -0.055430    0.1315  0.054240  8
+36 2.0330    0.4348   -0.8415                                0.053770  5
+8  1.9970    0.4536   -0.8367  0.047320                                5
+44 1.9060    0.4967   -0.8110           -0.076550            0.117800  6
+16 1.8530    0.5258   -0.8060  0.095080 -0.065130                      6
+20 2.2010    0.5087   -0.7934                        0.1150            5
+48 1.8200    0.5215   -0.7964  0.052220 -0.094180            0.077270  7
+40 2.0090    0.4393   -0.8383  0.022120                      0.030340  6
+12 2.1850    0.4534   -0.8688            0.040030                      5
+4  2.2600    0.5699   -0.8714                                          4
+27 1.9820             -0.7705            0.127000    0.2390            5
+59 1.8910             -0.7568            0.092690    0.2377  0.038140  6
+31 1.9230             -0.7615  0.016320  0.111700    0.2407            6
+51 1.6950             -0.7350                        0.2423  0.132900  5
+63 1.9060             -0.7590 -0.008923  0.094210    0.2365  0.045720  7
+55 1.6790             -0.7324  0.012590              0.2440  0.120000  6
+23 1.5850             -0.7230  0.122600              0.2652            5
+11 2.1370             -0.9925            0.148600                      4
+43 2.0220             -0.9738            0.105400            0.047880  5
+15 2.1510             -0.9942 -0.003893  0.152200                      5
+47 2.1070             -0.9806 -0.055390  0.114500            0.094610  6
+35 1.8010             -0.9537                                0.156200  4
+39 1.8380             -0.9566 -0.030870                      0.187400  5
+7  1.7070             -0.9733  0.143500                                4
+30 0.7717    0.5348            0.224700 -0.158900    0.3681            6
+62 0.7440    0.5380            0.174100 -0.194400    0.3568  0.090920  7
+19 2.4870             -0.9745                        0.3712            4
+22 1.0350    0.3334            0.114500              0.4210            5
+58 0.9730    0.4611                     -0.142500    0.3728  0.235500  6
+54 1.0320    0.3379            0.122600              0.4209 -0.009846  6
+50 1.1480    0.3199                                  0.4201  0.121200  5
+21 0.7780                      0.175600              0.5327            4
+53 0.8361                      0.099530              0.5203  0.083490  5
+49 0.9400                                            0.5153  0.186900  4
+29 0.8643                      0.145300  0.032750    0.5297            5
+26 1.4260    0.3383                      0.100500    0.4495            5
+61 0.8398                      0.099180  0.001781    0.5204  0.082070  6
+57 0.9704                                0.016220    0.5159  0.170600  5
+25 1.3250                                0.173100    0.5461            4
+18 1.6090    0.6713                                  0.4083            4
+46 0.5078    1.0080            0.218900 -0.375200            0.181500  6
+14 0.5495    1.0330            0.326100 -0.314000                      5
+42 0.7856    0.9374                     -0.319600            0.370500  5
+3  2.9000             -1.4150                                          3
+6  1.0820    0.7341            0.106300                                4
+38 1.0770    0.7407            0.118200                     -0.014390  5
+34 1.1890    0.7225                                          0.111900  4
+10 1.5250    0.8932                      0.048850                      4
+2  1.6140    1.0370                                                    3
+33 0.5600                                                    0.312700  3
+17 1.8240                                            0.8684            3
+37 0.5119                      0.044510                      0.267000  4
+41 0.5346                               -0.013770            0.326400  4
+45 0.4687                      0.048650 -0.020980            0.283700  5
+13 0.5333                      0.212000  0.089520                      4
+5  0.2898                      0.296700                                3
+9  1.2010                                0.299900                      3
+1  2.4980                                                              2
+     logLik  AICc  delta weight
+24 -199.822 412.0   0.00  0.251
+52 -199.932 412.2   0.22  0.225
+32 -199.651 413.7   1.77  0.104
+56 -199.740 413.9   1.95  0.095
+60 -199.742 413.9   1.95  0.095
+28 -201.218 414.8   2.79  0.062
+64 -199.370 415.3   3.33  0.047
+36 -203.275 416.8   4.81  0.023
+8  -203.310 416.9   4.88  0.022
+44 -202.450 417.2   5.26  0.018
+16 -202.654 417.6   5.66  0.015
+20 -203.795 417.8   5.85  0.013
+48 -202.086 418.6   6.64  0.009
+40 -203.203 418.7   6.76  0.009
+12 -204.749 419.7   7.76  0.005
+4  -206.034 420.2   8.25  0.004
+27 -206.403 423.0  11.07  0.001
+59 -206.154 424.6  12.66  0.000
+31 -206.333 425.0  13.02  0.000
+51 -207.816 425.9  13.89  0.000
+63 -206.143 426.7  14.75  0.000
+55 -207.793 427.9  15.94  0.000
+23 -209.632 429.5  17.52  0.000
+11 -217.723 443.6  31.63  0.000
+43 -217.363 445.0  32.99  0.000
+15 -217.720 445.7  33.70  0.000
+47 -216.958 446.2  34.27  0.000
+35 -219.341 446.8  34.87  0.000
+39 -219.213 448.7  36.69  0.000
+7  -223.496 455.1  43.17  0.000
+30 -236.954 486.2  74.26  0.000
+62 -236.356 487.2  75.18  0.000
+19 -240.100 488.4  76.38  0.000
+22 -239.953 490.1  78.17  0.000
+58 -239.595 491.5  79.55  0.000
+54 -239.945 492.2  80.25  0.000
+50 -241.651 493.5  81.56  0.000
+21 -246.549 501.3  89.28  0.000
+53 -245.877 502.0  90.02  0.000
+49 -246.965 502.1  90.11  0.000
+29 -246.330 502.9  90.92  0.000
+26 -246.682 503.6  91.62  0.000
+61 -245.877 504.1  92.11  0.000
+57 -246.927 504.1  92.12  0.000
+25 -250.770 509.7  97.72  0.000
+18 -252.213 512.6 100.61  0.000
+46 -253.957 520.2 108.27  0.000
+14 -256.095 522.4 110.45  0.000
+42 -258.467 527.2 115.20  0.000
+3  -262.491 531.1 119.10  0.000
+6  -267.503 543.2 131.19  0.000
+38 -267.488 545.2 133.24  0.000
+34 -268.776 545.7 133.74  0.000
+10 -275.086 558.3 146.36  0.000
+2  -276.211 558.5 146.54  0.000
+33 -297.033 600.2 188.19  0.000
+17 -297.765 601.6 189.65  0.000
+37 -296.884 601.9 189.95  0.000
+41 -297.014 602.2 190.21  0.000
+45 -296.841 603.9 191.94  0.000
+13 -300.642 609.4 197.47  0.000
+5  -301.737 609.6 197.60  0.000
+9  -306.952 620.0 208.03  0.000
+1  -426.662 857.4 445.40  0.000
+Models ranked by AICc(x) </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co">#best model overall</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">get.models</span>(afr_set, <span class="at">subset =</span> <span class="dv">1</span>)[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = `AFR(mo)` ~ `gestation(mo)` + `litters/year` + `mass(g)` + 
+    `weaning(mo)` + 1, data = d_afr)
+
+Coefficients:
+    (Intercept)  `gestation(mo)`   `litters/year`        `mass(g)`  
+        1.86557          0.35150         -0.73119          0.05757  
+  `weaning(mo)`  
+        0.14440  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co">#How many models have delta AICc &lt;= 4:</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>top_afr <span class="ot">&lt;-</span> <span class="fu">subset</span>(afr_set, delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>top_afr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Global model call: lm(formula = `AFR(mo)` ~ `gestation(mo)` + `newborn(g)` + `weaning(mo)` + 
+    `weanmass(g)` + `litters/year` + `mass(g)`, data = d_afr)
+---
+Model selection table 
+   (Int) `gst(mo)` `ltt/yer` `mss(g)` `nwb(g)` `wnn(mo)` `wnm(g)` df   logLik
+24 1.866    0.3515   -0.7312  0.05757             0.1444           6 -199.822
+52 1.918    0.3344   -0.7403                      0.1409  0.06389  6 -199.932
+32 1.798    0.3940   -0.7206  0.08179 -0.03372    0.1372           7 -199.651
+56 1.877    0.3395   -0.7330  0.03572             0.1439  0.02627  7 -199.740
+60 1.863    0.3716   -0.7320          -0.03779    0.1315  0.09483  7 -199.742
+28 2.075    0.3214   -0.7666           0.05815    0.1488           6 -201.218
+64 1.777    0.3965   -0.7174  0.05226 -0.05543    0.1315  0.05424  8 -199.370
+    AICc delta weight
+24 412.0  0.00  0.286
+52 412.2  0.22  0.256
+32 413.7  1.77  0.118
+56 413.9  1.95  0.108
+60 413.9  1.95  0.108
+28 414.8  2.79  0.071
+64 415.3  3.33  0.054
+Models ranked by AICc(x) </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(top_afr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Variables appearing in all top AFR models:</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>top_afr_models <span class="ot">&lt;-</span> <span class="fu">get.models</span>(afr_set, <span class="at">subset =</span> delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>afr_terms <span class="ot">&lt;-</span> <span class="fu">lapply</span>(top_afr_models, <span class="cf">function</span>(m) <span class="fu">names</span>(<span class="fu">coef</span>(m))[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Reduce</span>(intersect, afr_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "`gestation(mo)`" "`litters/year`"  "`weaning(mo)`"  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Model-averaged coefficients and CIs:</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>avg_afr <span class="ot">&lt;-</span> <span class="fu">model.avg</span>(top_afr_models)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(avg_afr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+model.avg(object = top_afr_models)
+
+Component model call: 
+lm(formula = `AFR(mo)` ~ &lt;7 unique rhs&gt;, data = d_afr)
+
+Component models: 
+       df  logLik   AICc delta weight
+1235    6 -199.82 411.97  0.00   0.29
+1256    6 -199.93 412.19  0.22   0.26
+12345   7 -199.65 413.74  1.77   0.12
+12356   7 -199.74 413.92  1.95   0.11
+12456   7 -199.74 413.92  1.95   0.11
+1245    6 -201.22 414.76  2.79   0.07
+123456  8 -199.37 415.30  3.33   0.05
+
+Term codes: 
+`gestation(mo)`  `litters/year`       `mass(g)`    `newborn(g)`   `weaning(mo)` 
+              1               2               3               4               5 
+  `weanmass(g)` 
+              6 
+
+Model-averaged coefficients:  
+(full average) 
+                 Estimate Std. Error Adjusted SE z value Pr(&gt;|z|)    
+(Intercept)      1.881883   0.157221    0.157826  11.924  &lt; 2e-16 ***
+`gestation(mo)`  0.353306   0.093289    0.093702   3.771 0.000163 ***
+`litters/year`  -0.734295   0.077192    0.077547   9.469  &lt; 2e-16 ***
+`mass(g)`        0.032778   0.043499    0.043601   0.752 0.452196    
+`weaning(mo)`    0.140805   0.055623    0.055883   2.520 0.011747 *  
+`weanmass(g)`    0.032328   0.049236    0.049353   0.655 0.512445    
+`newborn(g)`    -0.006927   0.041658    0.041781   0.166 0.868313    
+ 
+(conditional average) 
+                Estimate Std. Error Adjusted SE z value Pr(&gt;|z|)    
+(Intercept)      1.88188    0.15722     0.15783  11.924  &lt; 2e-16 ***
+`gestation(mo)`  0.35331    0.09329     0.09370   3.771 0.000163 ***
+`litters/year`  -0.73429    0.07719     0.07755   9.469  &lt; 2e-16 ***
+`mass(g)`        0.05795    0.04343     0.04362   1.329 0.183972    
+`weaning(mo)`    0.14081    0.05562     0.05588   2.520 0.011747 *  
+`weanmass(g)`    0.06151    0.05308     0.05329   1.154 0.248332    
+`newborn(g)`    -0.01977    0.06854     0.06875   0.287 0.773741    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(avg_afr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                      2.5 %     97.5 %
+(Intercept)      1.57255043  2.1912166
+`gestation(mo)`  0.16965399  0.5369572
+`litters/year`  -0.88628517 -0.5823047
+`mass(g)`       -0.02753636  0.1434341
+`weaning(mo)`    0.03127700  0.2503339
+`weanmass(g)`   -0.04292452  0.1659521
+`newborn(g)`    -0.15452137  0.1149898</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co">#plot</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>afr_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(avg_afr)<span class="sc">$</span>coefmat.full <span class="sc">%&gt;%</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"term"</span>)</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>afr_ci <span class="ot">&lt;-</span> <span class="fu">confint</span>(avg_afr) <span class="sc">%&gt;%</span></span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"term"</span>)</span>
+<span id="cb70-9"><a href="#cb70-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-10"><a href="#cb70-10" aria-hidden="true" tabindex="-1"></a>afr_plot_df <span class="ot">&lt;-</span> afr_coef <span class="sc">%&gt;%</span></span>
+<span id="cb70-11"><a href="#cb70-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(afr_ci, <span class="at">by =</span> <span class="st">"term"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb70-12"><a href="#cb70-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb70-13"><a href="#cb70-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb70-14"><a href="#cb70-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> Estimate,</span>
+<span id="cb70-15"><a href="#cb70-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>,</span>
+<span id="cb70-16"><a href="#cb70-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span></span>
+<span id="cb70-17"><a href="#cb70-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb70-18"><a href="#cb70-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-19"><a href="#cb70-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(afr_plot_df, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(term, estimate), <span class="at">y =</span> estimate)) <span class="sc">+</span></span>
+<span id="cb70-20"><a href="#cb70-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb70-21"><a href="#cb70-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper), <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb70-22"><a href="#cb70-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb70-23"><a href="#cb70-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Predictor"</span>, <span class="at">y =</span> <span class="st">"Model-averaged coefficient"</span>,</span>
+<span id="cb70-24"><a href="#cb70-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Model-averaged coefficients for AFR(mo)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise11_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Best model</span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>best_life <span class="ot">&lt;-</span> <span class="fu">get.models</span>(life_set, <span class="at">subset =</span> <span class="dv">1</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="fu">formula</span>(best_life)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>`maxlife(mo)` ~ `gestation(mo)` + `litters/year` + `mass(g)` + 
+    `weaning(mo)` + 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of top models (ΔAICc ≤ 4)</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>top_life <span class="ot">&lt;-</span> <span class="fu">subset</span>(life_set, delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(top_life)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variables in ALL top models</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>top_life_models <span class="ot">&lt;-</span> <span class="fu">get.models</span>(life_set, <span class="at">subset =</span> delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>life_terms <span class="ot">&lt;-</span> <span class="fu">lapply</span>(top_life_models, <span class="cf">function</span>(m) <span class="fu">names</span>(<span class="fu">coef</span>(m))[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="fu">Reduce</span>(intersect, life_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "`gestation(mo)`" "`litters/year`"  "`weaning(mo)`"  </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Best model</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>best_afr <span class="ot">&lt;-</span> <span class="fu">get.models</span>(afr_set, <span class="at">subset =</span> <span class="dv">1</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="fu">formula</span>(best_afr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>`AFR(mo)` ~ `gestation(mo)` + `litters/year` + `mass(g)` + `weaning(mo)` + 
+    1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of top models (ΔAICc ≤ 4)</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>top_afr <span class="ot">&lt;-</span> <span class="fu">subset</span>(afr_set, delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(top_afr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variables in ALL top models</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>top_afr_models <span class="ot">&lt;-</span> <span class="fu">get.models</span>(afr_set, <span class="at">subset =</span> delta <span class="sc">&lt;=</span> <span class="dv">4</span>)</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>afr_terms <span class="ot">&lt;-</span> <span class="fu">lapply</span>(top_afr_models, <span class="cf">function</span>(m) <span class="fu">names</span>(<span class="fu">coef</span>(m))[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a><span class="fu">Reduce</span>(intersect, afr_terms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "`gestation(mo)`" "`litters/year`"  "`weaning(mo)`"  </code></pre>
+</div>
+</div>
+<p>Answer:</p>
+<p><strong>Maximum Lifespan (maxlife(mo))</strong></p>
+<p>The best-supported model based on AICc included <strong>gestation(mo), litters/year, mass(g), and weaning(mo)</strong> as predictors of maximum lifespan.</p>
+<p>There were <strong>5 models</strong> with ΔAICc ≤ 4, indicating some model uncertainty and that multiple models provided similarly strong support.</p>
+<p>Across this set of top models, the variables that appeared in <strong>all models</strong> were <strong>gestation(mo), litters/year, and weaning(mo)</strong>. These predictors therefore represent the most consistent and important variables explaining variation in maximum lifespan after accounting for model uncertainty. Notably, body mass did not appear in all top models, suggesting that while it is important, developmental and reproductive timing variables may play a more consistently central role in explaining lifespan differences across species.</p>
+<p><strong>Age at First Reproduction (AFR(mo))</strong></p>
+<p>The best-supported model based on AICc included <strong>gestation(mo), litters/year, mass(g), and weaning(mo)</strong> as predictors of age at first reproduction.</p>
+<p>There were <strong>7 models</strong> with ΔAICc ≤ 4, indicating a moderate level of model uncertainty and multiple plausible models explaining variation in AFR.</p>
+<p>Across this set of top models, the variables that appeared in <strong>all models</strong> were <strong>gestation(mo), litters/year, and weaning(mo)</strong>. These predictors therefore represent the most consistent determinants of age at first reproduction. Similar to the results for maximum lifespan, body mass did not appear in all top models, suggesting that reproductive timing and developmental variables are more consistently important in shaping when species begin reproducing.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

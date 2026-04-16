@@ -1,0 +1,333 @@
+---
+title: "exercise-11"
+format: html
+editor: visual
+---
+
+## Preliminaries
+
+```{r}
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+install.packages("naniar")
+install.packages("skimr")
+install.packages("MuMIn")
+install.packages("broom")
+library(tidyverse)
+library(naniar)
+library(skimr)
+library(MuMIn)
+library(broom)
+```
+
+Load the dataset
+
+```{r}
+d <- read_tsv("https://raw.githubusercontent.com/difiore/ada-datasets/main/Mammal_lifehistories_v2.txt")
+glimpse(d)
+```
+
+#### Step 1: Replace all values of -999 to NA
+
+```{r}
+d <- d |>
+  replace_with_na_all(condition = ~ .x == -999)
+skim(d)
+```
+
+#### **Step 2**
+
+-   Drop the variables **litter size** and **refs**.
+
+-   Rename the variable **max. life(mo)** to **maxlife(mo)**.
+
+-   Rename the variable **wean mass(g)** to **weanmass(g)**.
+
+    ```{r}
+    d <- d %>%
+      select(-`litter size`, -refs) %>%
+      rename(
+        `maxlife(mo)` = `max. life(mo)`,
+        `weanmass(g)` = `wean mass(g)`
+      )
+    ```
+
+#### **Step 3**
+
+-   Log transform all of the other numeric variables.
+
+    ```{r}
+    d <- d %>%
+      mutate(across(where(is.numeric), log))
+
+    glimpse(d)
+    skim(d)
+    ```
+
+#### **Step 4**
+
+-   Regress the (now log transformed) *age* \[**gestation(mo)**, **weaning(mo)**, **AFR(mo)** (i.e., age at first reproduction), and **maxlife(mo)** (i.e., maximum lifespan)\] and *mass* \[**newborn(g)** and **weanmass(g)**\] variables on (now log transformed) overall body **mass(g)** and add the residuals to the dataframe as new variables \[**relGest**, **relWean**, **relAFR**, **relLife**, **relNewbornMass**, and **relWeaningMass**\].
+
+    ```{r}
+    m_gest <- lm(`gestation(mo)` ~ `mass(g)`, data = d, na.action = na.exclude)
+    m_wean <- lm(`weaning(mo)` ~ `mass(g)`, data = d, na.action = na.exclude)
+    m_afr  <- lm(`AFR(mo)` ~ `mass(g)`, data = d, na.action = na.exclude)
+    m_life <- lm(`maxlife(mo)` ~ `mass(g)`, data = d, na.action = na.exclude)
+
+    m_newborn <- lm(`newborn(g)` ~ `mass(g)`, data = d, na.action = na.exclude)
+    m_weanmass <- lm(`weanmass(g)` ~ `mass(g)`, data = d, na.action = na.exclude)
+
+    d <- d %>%
+      mutate(
+        relGest = resid(m_gest),
+        relWean = resid(m_wean),
+        relAFR = resid(m_afr),
+        relLife = resid(m_life),
+        relNewbornMass = resid(m_newborn),
+        relWeaningMass = resid(m_weanmass)
+      )
+    ```
+
+#### **Step 5**
+
+-   Plot residuals of max lifespan (**relLife**) in relation to **Order**. Which mammalian orders have the highest residual lifespan?
+
+-   Plot residuals of newborn mass (**relNewbornMass**) in relation to **Order**. Which mammalian orders have the have highest residual newborn mass?
+
+-   Plot residuals of weaning mass (**relWeaningMass**) in relation to **Order**. Which mammalian orders have the have highest residual weaning mass?
+
+    ```{r}
+    #life span
+    ggplot(d, aes(x = order, y = relLife)) +
+      geom_boxplot() +
+      coord_flip() +
+      labs(x = "Order", y = "Residual max lifespan")
+
+    #newborn mass
+    ggplot(d, aes(x = order, y = relNewbornMass)) +
+      geom_boxplot() +
+      coord_flip() +
+      labs(x = "Order", y = "Residual newborn mass")
+
+    #weaning mass
+    ggplot(d, aes(x = order, y = relWeaningMass)) +
+      geom_boxplot() +
+      coord_flip() +
+      labs(x = "Order", y = "Residual weaning mass")
+
+    #identify the orders with the highest average residuals, summarize them directly
+    life_by_order <- d %>%
+      group_by(order) %>%
+      summarize(mean_relLife = mean(relLife, na.rm = TRUE), .groups = "drop") %>%
+      arrange(desc(mean_relLife))
+
+    newborn_by_order <- d %>%
+      group_by(order) %>%
+      summarize(mean_relNewbornMass = mean(relNewbornMass, na.rm = TRUE), .groups = "drop") %>%
+      arrange(desc(mean_relNewbornMass))
+
+    weaning_by_order <- d %>%
+      group_by(order) %>%
+      summarize(mean_relWeaningMass = mean(relWeaningMass, na.rm = TRUE), .groups = "drop") %>%
+      arrange(desc(mean_relWeaningMass))
+
+    life_by_order
+    newborn_by_order
+    weaning_by_order
+    ```
+
+Answer:
+
+Lifespan: Primates
+
+Newborn mass: Macroscelidea
+
+Weaning mass: Perissodactyla
+
+#### **Step 6**
+
+-   Run models and a model selection process to evaluate what (now log transformed) variables best predict each of the two response variables, **maxlife(mo)** and **AFR(mo)**, from the set of the following predictors: **gestation(mo)**, **newborn(g)**, **weaning(mo)**, **weanmass(g)**, **litters/year**, and overall body **mass(g)**.
+
+<!-- -->
+
+-   For each of the two response variables, indicate what is the best model overall based on AICc and how many models have a delta AICc of 4 or less?
+
+-   What variables, if any, appear in all of this set of “top” models?
+
+-   Calculate and plot the model-averaged coefficients and their CIs across this set of top models.
+
+    ```{r}
+    #best models for maxlife(mo)
+
+    #First, drop rows with missing values in the response or any predictors.
+    d_life <- d %>%
+      drop_na(`maxlife(mo)`, `gestation(mo)`, `newborn(g)`, `weaning(mo)`,
+              `weanmass(g)`, `litters/year`, `mass(g)`)
+
+    #Fit the global model and rank all subsets by AICc:
+    options(na.action = "na.fail")
+
+    global_life <- lm(
+      `maxlife(mo)` ~ `gestation(mo)` + `newborn(g)` + `weaning(mo)` +
+        `weanmass(g)` + `litters/year` + `mass(g)`,
+      data = d_life
+    )
+
+    life_set <- dredge(global_life, rank = "AICc")
+    life_set
+
+    #Best model overall:
+    get.models(life_set, subset = 1)[[1]]
+
+    #How many models have delta AICc <= 4:
+    top_life <- subset(life_set, delta <= 4)
+    top_life
+    nrow(top_life)
+
+    #Variables appearing in all top models:
+    top_life_models <- get.models(life_set, subset = delta <= 4)
+
+    life_terms <- lapply(top_life_models, function(m) names(coef(m))[-1])
+    Reduce(intersect, life_terms)
+
+    #Model-averaged coefficients and CIs:
+    avg_life <- model.avg(top_life_models)
+
+    summary(avg_life)
+    confint(avg_life)
+
+    #plot it
+    life_coef <- summary(avg_life)$coefmat.full %>%
+      as.data.frame() %>%
+      rownames_to_column("term")
+
+    life_ci <- confint(avg_life) %>%
+      as.data.frame() %>%
+      rownames_to_column("term")
+
+    life_plot_df <- life_coef %>%
+      left_join(life_ci, by = "term") %>%
+      filter(term != "(Intercept)") %>%
+      rename(
+        estimate = Estimate,
+        lower = `2.5 %`,
+        upper = `97.5 %`
+      )
+
+    ggplot(life_plot_df, aes(x = reorder(term, estimate), y = estimate)) +
+      geom_point() +
+      geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.2) +
+      coord_flip() +
+      labs(x = "Predictor", y = "Model-averaged coefficient",
+           title = "Model-averaged coefficients for maxlife(mo)")
+    ```
+
+```{r}
+#Best model for AFR(mo)
+d_afr <- d %>%
+  drop_na(`AFR(mo)`, `gestation(mo)`, `newborn(g)`, `weaning(mo)`,
+          `weanmass(g)`, `litters/year`, `mass(g)`)
+
+global_afr <- lm(
+  `AFR(mo)` ~ `gestation(mo)` + `newborn(g)` + `weaning(mo)` +
+    `weanmass(g)` + `litters/year` + `mass(g)`,
+  data = d_afr
+)
+
+afr_set <- dredge(global_afr, rank = "AICc")
+afr_set
+
+#best model overall
+get.models(afr_set, subset = 1)[[1]]
+
+#How many models have delta AICc <= 4:
+top_afr <- subset(afr_set, delta <= 4)
+top_afr
+nrow(top_afr)
+
+#Variables appearing in all top AFR models:
+top_afr_models <- get.models(afr_set, subset = delta <= 4)
+
+afr_terms <- lapply(top_afr_models, function(m) names(coef(m))[-1])
+Reduce(intersect, afr_terms)
+
+#Model-averaged coefficients and CIs:
+avg_afr <- model.avg(top_afr_models)
+
+summary(avg_afr)
+confint(avg_afr)
+
+#plot
+afr_coef <- summary(avg_afr)$coefmat.full %>%
+  as.data.frame() %>%
+  rownames_to_column("term")
+
+afr_ci <- confint(avg_afr) %>%
+  as.data.frame() %>%
+  rownames_to_column("term")
+
+afr_plot_df <- afr_coef %>%
+  left_join(afr_ci, by = "term") %>%
+  filter(term != "(Intercept)") %>%
+  rename(
+    estimate = Estimate,
+    lower = `2.5 %`,
+    upper = `97.5 %`
+  )
+
+ggplot(afr_plot_df, aes(x = reorder(term, estimate), y = estimate)) +
+  geom_point() +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.2) +
+  coord_flip() +
+  labs(x = "Predictor", y = "Model-averaged coefficient",
+       title = "Model-averaged coefficients for AFR(mo)")
+```
+
+```{r}
+# Best model
+best_life <- get.models(life_set, subset = 1)[[1]]
+formula(best_life)
+
+# Number of top models (ΔAICc ≤ 4)
+top_life <- subset(life_set, delta <= 4)
+nrow(top_life)
+
+# Variables in ALL top models
+top_life_models <- get.models(life_set, subset = delta <= 4)
+life_terms <- lapply(top_life_models, function(m) names(coef(m))[-1])
+Reduce(intersect, life_terms)
+
+
+```
+
+```{r}
+# Best model
+best_afr <- get.models(afr_set, subset = 1)[[1]]
+formula(best_afr)
+
+# Number of top models (ΔAICc ≤ 4)
+top_afr <- subset(afr_set, delta <= 4)
+nrow(top_afr)
+
+# Variables in ALL top models
+top_afr_models <- get.models(afr_set, subset = delta <= 4)
+afr_terms <- lapply(top_afr_models, function(m) names(coef(m))[-1])
+Reduce(intersect, afr_terms)
+```
+
+Answer:
+
+**Maximum Lifespan (maxlife(mo))**
+
+The best-supported model based on AICc included **gestation(mo), litters/year, mass(g), and weaning(mo)** as predictors of maximum lifespan.
+
+There were **5 models** with ΔAICc ≤ 4, indicating some model uncertainty and that multiple models provided similarly strong support.
+
+Across this set of top models, the variables that appeared in **all models** were **gestation(mo), litters/year, and weaning(mo)**. These predictors therefore represent the most consistent and important variables explaining variation in maximum lifespan after accounting for model uncertainty. Notably, body mass did not appear in all top models, suggesting that while it is important, developmental and reproductive timing variables may play a more consistently central role in explaining lifespan differences across species.
+
+**Age at First Reproduction (AFR(mo))**
+
+The best-supported model based on AICc included **gestation(mo), litters/year, mass(g), and weaning(mo)** as predictors of age at first reproduction.
+
+There were **7 models** with ΔAICc ≤ 4, indicating a moderate level of model uncertainty and multiple plausible models explaining variation in AFR.
+
+Across this set of top models, the variables that appeared in **all models** were **gestation(mo), litters/year, and weaning(mo)**. These predictors therefore represent the most consistent determinants of age at first reproduction. Similar to the results for maximum lifespan, body mass did not appear in all top models, suggesting that reproductive timing and developmental variables are more consistently important in shaping when species begin reproducing.
